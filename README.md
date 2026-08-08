@@ -30,18 +30,4 @@ Dengan demikian, Repository Pattern membuat struktur aplikasi menjadi lebih tero
 
 ---
 
-## 📸 Bukti Implementasi (Screenshots & Logs)
 
-### 1. Jalannya Aplikasi & Hasil Caching Lokal
-Aplikasi berhasil dijalankan tanpa *crash*, melakukan pemrosesan gambar blur menggunakan rangkaian *WorkRequest*, serta memicu fungsi `schedulePeriodicSyncData()` secara otomatis saat siklus hidup *Activity* dimulai.
-
-<img width="400" height="911" alt="WhatsApp Video 2026-07-19 at 00 25 26" src="https://github.com/user-attachments/assets/7b9cd958-3513-43d7-b914-8f0c1170be9d" />
-
-
-### 2. Logcat Capture (Worker Berhasil Dieksekusi)
-Berikut adalah salinan bukti dari tab **Logcat** Android Studio yang membuktikan bahwa objek `SyncDataWorker` berhasil dipanggil, dieksekusi oleh sistem, dan sukses mengembalikan status `Result.success()`:
-
-```text
-2026-07-19 00:05:12.412 5122-5190/com.example.background D/SyncDataWorker: WorkManager: Proses sinkronisasi data cache dimulai...
-2026-07-19 00:05:14.890 5122-5190/com.example.background D/SyncDataWorker: WorkManager: Sinkronisasi BERHASIL!
-2026-07-19 00:05:14.893 5122-5122/com.example.background I/WM-WorkerWrapper: Worker result SUCCESS for WorkSpec {id=a7bfa767-ef12-4f38-bc02-39c2cf98451b, name=com.example.background.workers.SyncDataWorker}
